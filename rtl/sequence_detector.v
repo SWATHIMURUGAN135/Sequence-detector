@@ -1,12 +1,13 @@
+`timescale 1ns/1ps
 module sequence_detector(
   input clk,
   input reset_n,
   input din,
   output dout);
   reg[1:0]state;
-  always@(posedge clk or negedge rst_n)
+  always@(posedge clk or negedge reset_n)
     begin
-      if(!rst_n)
+      if(!reset_n)
         state<=0;
       else
         begin
